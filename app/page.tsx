@@ -1,13 +1,31 @@
 "use client";
 
-import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
 
 const services = [
-  { n:"01", kicker:"Smart systems", title:"AI Agents &\nAutomation", subtitle:"Always-on operations", text:"Task-ready agents that connect knowledge, tools and teams into one controlled workflow.", tone:"light", crop:"crop-a" },
-  { n:"02", kicker:"Insight engine", title:"Data Intelligence\n& Forecasting", subtitle:"Predictive clarity", text:"Decision systems that reveal patterns early and turn complex operational data into a clear next move.", tone:"grey", crop:"crop-b" },
-  { n:"03", kicker:"Adaptive growth", title:"AI Products &\nExperiences", subtitle:"Built around people", text:"Intelligent interfaces and digital products that learn, adapt and remain unmistakably human to use.", tone:"orange", crop:"crop-c" },
+  { n:"01", kicker:"Smart systems", title:"AI Agents &\nAutomation", subtitle:"Always-on operations", text:"Task-ready agents that connect knowledge, tools and teams into one controlled workflow.", tone:"light", visual:"agent" },
+  { n:"02", kicker:"Insight engine", title:"Data Intelligence\n& Forecasting", subtitle:"Predictive clarity", text:"Decision systems that reveal patterns early and turn complex operational data into a clear next move.", tone:"grey", visual:"forecast" },
+  { n:"03", kicker:"Adaptive growth", title:"AI Products &\nExperiences", subtitle:"Built around people", text:"Intelligent interfaces and digital products that learn, adapt and remain unmistakably human to use.", tone:"orange", visual:"product" },
 ];
+
+function ServiceVisual({kind}:{kind:string}) {
+  if(kind==="agent") return <div className="service-image agent-ui">
+    <div className="ui-bar"><span>KERN AGENT / 01</span><b>LIVE</b></div>
+    <div className="agent-map"><i className="agent-orbit"/><i className="agent-core"/><span className="node n1"/><span className="node n2"/><span className="node n3"/><span className="node n4"/></div>
+    <div className="agent-events"><p><span>08:42:11</span> Intent classified</p><p><span>08:42:12</span> 7 tools connected</p><p className="hot"><span>08:42:13</span> Action completed ↗</p></div>
+  </div>;
+  if(kind==="forecast") return <div className="service-image forecast-ui">
+    <div className="ui-bar"><span>FORECAST / Q4</span><b>+18.4%</b></div>
+    <div className="metric"><small>Predicted demand</small><strong>84.2</strong><em>confidence 96%</em></div>
+    <div className="chart"><i/><i/><i/><i/><i/><i/><span/></div>
+    <div className="forecast-tags"><b>BASELINE</b><b>NEURAL</b><b>LIVE DATA</b></div>
+  </div>;
+  return <div className="service-image product-ui">
+    <div className="ui-bar"><span>ADAPTIVE EXPERIENCE</span><b>03</b></div>
+    <div className="product-card"><small>Good morning, Alex</small><strong>Your system<br/>already adapted.</strong><button>Explore changes <span>↗</span></button></div>
+    <div className="product-orb"><i/><b/></div><p className="learning">Learning from<br/><strong>1,284</strong> signals</p>
+  </div>;
+}
 
 export default function Home() {
   const [menuOpen,setMenuOpen]=useState(false);
@@ -29,7 +47,7 @@ export default function Home() {
 
     <section className="hero" id="top">
       <div className="aurora"/><div className="grain"/>
-      <p className="hero-note">Applied intelligence<br/>for the real world</p>
+      <p className="hero-note">Neural operating layer<br/>Model K–01 · Active</p>
       <div className="signal"><span/><span/><span/></div>
       <h1>BUILT TO THINK</h1>
     </section>
@@ -39,7 +57,7 @@ export default function Home() {
       <div className="stack">
         {services.map((service,index)=><div className={`stack-item stack-${index+1}`} key={service.n}><article className={`service-card ${service.tone}`}>
           <div className="card-head"><div><p className="kicker">{service.kicker}</p><h3>{service.title.split("\n").map((line,i)=><span key={line}>{line}{i===0&&<br/>}</span>)}</h3></div><strong>{service.n}</strong></div>
-          <div className="card-bottom"><div><h4>{service.subtitle}</h4><p>{service.text}</p></div><div className={`service-image ${service.crop}`}><Image src="/images/orange-gradient.jpg" alt="Abstract field of computational light" fill sizes="32vw"/><i/><b/></div></div>
+          <div className="card-bottom"><div><h4>{service.subtitle}</h4><p>{service.text}</p></div><ServiceVisual kind={service.visual}/></div>
         </article></div>)}
       </div>
     </section>
